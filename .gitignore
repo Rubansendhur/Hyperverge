@@ -1,0 +1,17 @@
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/node_modules/
+dist/
+build/
+.env
+output/
+backend/output/
+backend/pdf_files/
+*.zip
+*.pdf
+.DS_Store
+results*.json
+ground_truth.json
