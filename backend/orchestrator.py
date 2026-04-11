@@ -7,10 +7,10 @@ from parser import ParsedContract
 from scorer import score_all_sections
 from schema_registry import detect_contract_type, get_dynamic_schema, COMMON_CLAUSE_SCHEMA
 
-from agents.agent_mapper import map_sections_to_fields
-from agents.agent_extractor import extract_fields_from_sections
+from agents.mapper import map_sections_to_fields
+from agents.extractor import extract_fields_from_sections
 from agents.validator import run_validator_agent, CRITICAL_FIELDS_RESCUE
-from agents.agent_repair import run_repair_agent
+from agents.repair import run_repair_agent
 
 CONFIDENCE_THRESHOLD = 0.5
 RELAXED_CONFIDENCE_FIELDS = {

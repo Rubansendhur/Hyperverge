@@ -111,7 +111,7 @@ The **Relaxed Confidence Threshold (0.35)** is applied specifically to fields th
 
 ## 4. Stage 3 — The Agentic Pipeline
 
-### Agent 1: The Mapper ([agent_mapper.py](file:///d:/C/Hackathons/Hyperverge/legal/agent_mapper.py)) — Cheap LLM call
+### Agent 1: The Mapper ([mapper.py](file:///d:/C/Hackathons/Hyperverge/legal/mapper.py)) — Cheap LLM call
 
 The Mapper answers one question: *"Which section heading belongs to which canonical field?"*
 
@@ -133,7 +133,7 @@ The LLM returns a simple routing table:
 
 ---
 
-### Agent 2: The Extractor ([agent_extractor.py](file:///d:/C/Hackathons/Hyperverge/legal/agent_extractor.py)) — Heavy LLM call
+### Agent 2: The Extractor ([extractor.py](file:///d:/C/Hackathons/Hyperverge/legal/extractor.py)) — Heavy LLM call
 
 The Extractor uses the Mapper's routing table to build a **targeted context block** — only the body text of the sections that were mapped. It then asks the LLM to fill in a structured schema:
 
@@ -167,7 +167,7 @@ The Validator makes **no LLM call** itself. It runs pure Python logic checks:
 
 ---
 
-### Agent 4: The Repair Agent ([agent_repair.py](file:///d:/C/Hackathons/Hyperverge/legal/agent_repair.py)) — Targeted rescue LLM call
+### Agent 4: The Repair Agent ([repair.py](file:///d:/C/Hackathons/Hyperverge/legal/repair.py)) — Targeted rescue LLM call
 
 The Repair Agent only fires if the Validator finds real problems. It:
 1. Scans the **LOW-tier fallback cache** for sections containing the relevant phrases
