@@ -148,13 +148,13 @@ The Extractor uses the Mapper's routing table to build a **targeted context bloc
 ```
 
 The schema is **dynamic** — different contract types get different fields (see Section 6 below). The prompt includes hard rules like:
-- [governing_law](file:///d:/C/Hackathons/Hyperverge/legal/backend/agents/agent_validator.py#39-69) must be `PRESENT / ABSENT / REDACTED` — never a state name
+- [governing_law](file:///d:/C/Hackathons/Hyperverge/legal/backend/agents/validator.py#39-69) must be `PRESENT / ABSENT / REDACTED` — never a state name
 - `governing_law_state` must be extracted only if explicitly stated
 - `contract_term` — return `"Perpetuity"` if no fixed end date exists, never `null`
 
 ---
 
-### Agent 3: The Validator ([agent_validator.py](file:///d:/C/Hackathons/Hyperverge/legal/agent_validator.py)) — Deterministic, zero cost
+### Agent 3: The Validator ([validator.py](file:///d:/C/Hackathons/Hyperverge/legal/backend/agents/validator.py)) — Deterministic, zero cost
 
 The Validator makes **no LLM call** itself. It runs pure Python logic checks:
 
@@ -225,13 +225,13 @@ When the parser extracts the agreement title, [detect_contract_type()](file:///d
 | **Joint Venture** | venture_scope, ownership_split, profit_sharing, exit_rights |
 
 **Plus**, every contract type also extracts the **common base fields**:
-[governing_law](file:///d:/C/Hackathons/Hyperverge/legal/backend/agents/agent_validator.py#39-69), `governing_law_state`, `jurisdiction`, `payment_terms`, `termination_notice`, `indemnification`, `audit_rights`, `non_compete`, `non_solicitation`, `confidentiality`, `liability_cap`.
+[governing_law](file:///d:/C/Hackathons/Hyperverge/legal/backend/agents/validator.py#39-69), `governing_law_state`, `jurisdiction`, `payment_terms`, `termination_notice`, `indemnification`, `audit_rights`, `non_compete`, `non_solicitation`, `confidentiality`, `liability_cap`.
 
 ---
 
 ## 7. Business Term Glossary — The 7 Core Clauses
 
-### [governing_law](file:///d:/C/Hackathons/Hyperverge/legal/backend/agents/agent_validator.py#39-69)
+### [governing_law](file:///d:/C/Hackathons/Hyperverge/legal/backend/agents/validator.py#39-69)
 **What it is**: Which country's or state's legal system governs disputes if the contract goes to court.  
 **Why it matters**: If you're a company in India and the contract says "governed by the laws of Maryland, USA," any legal battle happens in a US court under US law — a massive cost and jurisdictional disadvantage.  
 **In the pipeline**: Extracted as `PRESENT / ABSENT`. State captured separately in `governing_law_state`.

@@ -9,7 +9,7 @@ from schema_registry import detect_contract_type, get_dynamic_schema, COMMON_CLA
 
 from agents.agent_mapper import map_sections_to_fields
 from agents.agent_extractor import extract_fields_from_sections
-from agents.agent_validator import run_validator_agent, CRITICAL_FIELDS_RESCUE
+from agents.validator import run_validator_agent, CRITICAL_FIELDS_RESCUE
 from agents.agent_repair import run_repair_agent
 
 CONFIDENCE_THRESHOLD = 0.5

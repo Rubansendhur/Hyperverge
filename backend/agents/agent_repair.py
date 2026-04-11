@@ -2,7 +2,7 @@ import json
 from agents.llm_client import call_llm, strip_json_fences
 from scorer import ScoredSection
 from schema_registry import COMMON_CLAUSE_SCHEMA
-from agents.agent_validator import CRITICAL_FIELDS_RESCUE
+from agents.validator import CRITICAL_FIELDS_RESCUE
 
 # Boolean clause fields whose valid repair values include PRESENT/ABSENT.
 # The rescue result filter must NOT block these values.
